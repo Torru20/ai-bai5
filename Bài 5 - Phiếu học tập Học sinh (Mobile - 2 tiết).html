@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Phiếu học tập số • AI 11 Bài 5 (2 tiết • Điện thoại)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #05205B;
+    --blue: #1E40AF;
+    --blue-bg: #EFF6FF;
+    --blue-bd: #BFDBFE;
+    --amber: #D97706;
+    --amber-bg: #FFFBEB;
+    --amber-bd: #FCD34D;
+    --emerald: #059669;
+    --emerald-bg: #ECFDF5;
+    --emerald-bd: #A7F3D0;
+    --rose: #E11D48;
+    --rose-bg: #FFF1F2;
+    --rose-bd: #FECDD3;
+    --ink: #0F172A;
+    --txt: #334155;
+    --muted: #64748B;
+    --bd: #CBD5E1;
+    --bd-soft: #E2E8F0;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: var(--font); background: var(--bg); color: var(--ink);
+    font-size: 15.5px; line-height: 1.5; padding-bottom: 88px;
+  }
+
+  .sticky-top { position: sticky; top: 0; z-index: 50; }
+  header.app-hd {
+    background: var(--navy); color: #fff;
+    padding: 10px 14px 8px;
+    box-shadow: 0 2px 10px rgba(5,32,91,.18);
+  }
+  .hd-top { max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .hd-title { font-size: 14.5px; font-weight: 800; line-height: 1.2; }
+  .hd-sub { font-size: 11.5px; color: #FDE68A; font-weight: 600; }
+  .hd-save { font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,.15); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .hd-prog { max-width: 720px; margin: 7px auto 0; height: 6px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .hd-prog > span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #FBBF24, #34D399); transition: width .25s ease; }
+
+  nav.ptabs {
+    background: #fff; border-bottom: 1px solid var(--bd-soft);
+    box-shadow: 0 2px 8px rgba(15,23,42,.04);
+  }
+  .ptabs-in { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr .85fr; gap: 6px; padding: 7px 10px; }
+  .ptab {
+    min-height: 42px; border: 1.5px solid var(--bd-soft); border-radius: 11px;
+    background: #F8FAFC; color: var(--txt); font-family: inherit;
+    font-size: 13.5px; font-weight: 800; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .ptab.on-t1 { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .ptab.on-t2 { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .ptab.on-sub { background: var(--amber); border-color: var(--amber); color: #fff; }
+
+  main.wrap { max-width: 720px; margin: 0 auto; padding: 14px 12px 24px; }
+  .pane { display: none; flex-direction: column; gap: 15px; }
+  .pane.show { display: flex; }
+
+  section.sec {
+    background: var(--card); border: 1px solid var(--bd-soft);
+    border-radius: 18px; padding: 15px; box-shadow: 0 2px 10px rgba(15,23,42,.05);
+  }
+  section.sec.ind { border: 2px solid var(--emerald); }
+  .sec-tag {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+    background: var(--blue-bg); color: var(--blue); margin-bottom: 6px;
+  }
+  .sec-tag.amber { background: var(--amber-bg); color: #B45309; }
+  .sec-tag.emerald { background: var(--emerald-bg); color: #047857; }
+  .sec-h { font-size: 18.5px; font-weight: 800; color: var(--navy); line-height: 1.25; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .cnt { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--bg); color: var(--txt); white-space: nowrap; }
+  .cnt.ok { background: #D1FAE5; color: #047857; }
+
+  .guide {
+    background: var(--blue-bg); border-left: 4px solid var(--blue);
+    border-radius: 10px; padding: 9px 12px; font-size: 13.5px; color: #1E3A8A;
+    margin-bottom: 12px; line-height: 1.46;
+  }
+  .guide.warn { background: var(--amber-bg); border-left-color: var(--amber); color: #78350F; }
+  .guide.safe { background: var(--emerald-bg); border-left-color: var(--emerald); color: #065F46; }
+  .guide.danger { background: var(--rose-bg); border-left-color: var(--rose); color: #881337; }
+
+  details.hint {
+    background: var(--amber-bg); border: 1px dashed var(--amber);
+    border-radius: 12px; padding: 8px 12px; margin-bottom: 12px;
+    font-size: 13px; color: #78350F;
+  }
+  details.hint summary { font-weight: 800; cursor: pointer; min-height: 28px; display: flex; align-items: center; gap: 6px; list-style: none; }
+  details.hint summary::-webkit-details-marker { display: none; }
+  details.hint p { margin-top: 6px; line-height: 1.46; }
+
+  .field { margin-bottom: 11px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+  input.fi, textarea.fi, select.fi {
+    width: 100%; font-family: inherit; font-size: 16px; line-height: 1.45;
+    color: var(--ink); background: #F8FAFC; border: 1.5px solid var(--bd);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  textarea.fi { min-height: 70px; resize: vertical; }
+  input.fi:focus, textarea.fi:focus, select.fi:focus {
+    outline: none; border-color: var(--blue); background: #fff;
+    box-shadow: 0 0 0 3px rgba(30,64,175,.14);
+  }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 46px; padding: 0 15px; border-radius: 12px;
+    border: 1.5px solid transparent; font-family: inherit;
+    font-size: 14.5px; font-weight: 700; cursor: pointer;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-block { width: 100%; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-blue { background: var(--blue); color: #fff; }
+  .btn-amber { background: var(--amber); color: #fff; }
+  .btn-emerald { background: var(--emerald); color: #fff; }
+  .btn-outline { background: #fff; color: var(--navy); border-color: var(--bd); }
+  .btn-sm { min-height: 38px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+
+  /* Option tap cards */
+  .opt-card {
+    border: 2px solid var(--bd-soft); border-radius: 13px;
+    padding: 11px 13px; margin-bottom: 8px; cursor: pointer;
+    background: #fff; display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; font-weight: 600; color: var(--ink);
+  }
+  .opt-card.on { border-color: var(--blue); background: var(--blue-bg); color: var(--navy); }
+  .opt-card.on-em { border-color: var(--emerald); background: var(--emerald-bg); color: #065F46; }
+  .opt-dot {
+    width: 24px; height: 24px; flex-shrink: 0; border-radius: 50%;
+    border: 2px solid var(--bd); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: transparent; margin-top: 1px;
+  }
+  .opt-card.on .opt-dot { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .opt-card.on-em .opt-dot { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+
+  /* 6-card matcher */
+  .match-card {
+    border: 1.5px solid var(--bd-soft); border-radius: 13px;
+    padding: 11px 12px; margin-bottom: 9px; background: #F8FAFC;
+  }
+  .match-card.tech { border-left: 4px solid var(--emerald); }
+  .match-card.prompt { border-left: 4px solid var(--blue); }
+  .match-hd { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+  .match-desc { font-size: 13px; color: var(--txt); margin-bottom: 8px; }
+
+  /* Sequence tap-to-order */
+  .seq-picked {
+    display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px;
+  }
+  .seq-item {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--blue-bg); border: 1.5px solid var(--blue);
+    border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700; color: var(--navy);
+  }
+  .seq-pool { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+  .seq-btn {
+    min-height: 44px; padding: 7px 10px; border-radius: 10px;
+    border: 1.5px solid var(--bd); background: #fff;
+    font-family: inherit; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer;
+    text-align: left;
+  }
+  .seq-btn:disabled { opacity: .4; background: var(--bg); }
+
+  /* Checkboxes */
+  .chk-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 9px; }
+  .chk-pill {
+    min-height: 40px; padding: 0 12px; border-radius: 10px;
+    border: 1.5px solid var(--bd); background: #fff;
+    font-family: inherit; font-size: 13px; font-weight: 700; color: var(--txt); cursor: pointer;
+  }
+  .chk-pill.on { background: var(--rose); border-color: var(--rose); color: #fff; }
+  .chk-pill.on-g { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+
+  .st-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px; border-radius: 10px; background: #F8FAFC;
+    border: 1px solid var(--bd-soft); font-size: 13.5px; margin-bottom: 7px;
+  }
+  .st-b { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #E2E8F0; color: var(--txt); }
+  .st-b.ok { background: #D1FAE5; color: #047857; }
+  .st-b.pt { background: #FEF3C7; color: #B45309; }
+
+  footer.fab {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(255,255,255,.97); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--bd-soft);
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+  }
+  .fab-in { max-width: 720px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+  #toast {
+    position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+    background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 200; white-space: nowrap;
+  }
+  #toast.show { opacity: 1; }
+
+  #print-rpt { display: none; }
+  @media print {
+    @page { size: A4 portrait; margin: 11mm; }
+    .sticky-top, main, footer, #toast { display: none !important; }
+    body { padding: 0; background: #fff; }
+    #print-rpt { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sticky-top">
+  <header class="app-hd">
+    <div class="hd-top">
+      <div>
+        <div class="hd-title">Phiếu học tập số • AI 11 – Bài 5 (2 tiết)</div>
+        <div class="hd-sub">Prompt nâng cao &amp; công nghệ AI cơ bản</div>
+      </div>
+      <div class="hd-save" id="save-ind">✓ Tự lưu</div>
+    </div>
+    <div class="hd-prog"><span id="top-prog"></span></div>
+  </header>
+  <nav class="ptabs">
+    <div class="ptabs-in">
+      <button class="ptab on-t1" id="tab-1" onclick="showPane(1)">TIẾT 1 (HĐ 1–2)</button>
+      <button class="ptab" id="tab-2" onclick="showPane(2)">TIẾT 2 (HĐ 3–4)</button>
+      <button class="ptab" id="tab-3" onclick="showPane(3)">Nộp bài</button>
+    </div>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <!-- ==================== TIẾT 1 ==================== -->
+  <div class="pane show" id="pane-1">
+
+    <section class="sec">
+      <span class="sec-tag">Nhóm 4–6 học sinh (giữ ổn định cả 2 tiết)</span>
+      <div class="sec-h"><span>Thông tin nhóm</span></div>
+      <div class="guide safe">🔒 Không ghi thông tin cá nhân thật (SĐT, địa chỉ, ảnh riêng) của bản thân hay gia đình lên phiếu.</div>
+      <div class="row-2 field">
+        <div><label>Lớp</label><input class="fi" data-b="meta.cls" placeholder="VD: 11A12"></div>
+        <div><label>Nhóm số</label><input class="fi" data-b="meta.grp" placeholder="VD: Nhóm 2"></div>
+      </div>
+      <div class="row-2 field">
+        <div><label>Trưởng nhóm</label><input class="fi" data-b="meta.m1" placeholder="Tên..."></div>
+        <div><label>Thư kí</label><input class="fi" data-b="meta.m2" placeholder="Tên..."></div>
+      </div>
+      <div class="row-2 field">
+        <div><label>Báo cáo</label><input class="fi" data-b="meta.m3" placeholder="Tên..."></div>
+        <div><label>Giữ giờ</label><input class="fi" data-b="meta.m4" placeholder="Tên..."></div>
+      </div>
+    </section>
+
+    <!-- HĐ 1 -->
+    <section class="sec">
+      <span class="sec-tag amber">Tiết 1 • HĐ 1 (5 phút) • Mở đầu</span>
+      <div class="sec-h"><span>Dự đoán: Kĩ thuật ở Phản hồi 2</span></div>
+      <div class="guide">Phản hồi 1 lập lịch mâu thuẫn; Phản hồi 2 <strong>chia bước và có ví dụ mẫu</strong> nên chính xác. Chọn phương án em dự đoán (GV sẽ chốt cuối Tiết 2!).</div>
+      <div id="hd1-opts"></div>
+      <div class="field" style="margin-top:8px;">
+        <label>Lí do ngắn (tuỳ chọn)</label>
+        <input class="fi" data-b="hd1.why" placeholder="Vì sao em chọn phương án đó?">
+      </div>
+    </section>
+
+    <!-- HĐ 2.1 - NHIỆM VỤ A -->
+    <section class="sec">
+      <span class="sec-tag">Tiết 1 • HĐ 2.1 (20p) • Phiếu nhóm 11.5.2 – Nhiệm vụ A</span>
+      <div class="sec-h"><span>Ghép 6 thẻ dữ liệu giả lập</span><span class="cnt" id="cnt-a">0/6</span></div>
+      <div class="guide"><strong>Bối cảnh:</strong> Dự án của Minh dùng <em>chatbot nhắc lịch học</em> và <em>cảm biến AI chỉnh ánh sáng phòng học</em>. Hãy chọn đúng tên kĩ thuật/công nghệ cho từng thẻ!</div>
+      <details class="hint">
+        <summary>💡 Gợi ý phân biệt 2 nhóm thẻ</summary>
+        <p>• <strong>Thẻ 1–3</strong> (viền xanh dương): Kĩ thuật <em>prompt nâng cao</em>.<br>• <strong>Thẻ 4–6</strong> (viền xanh lá): <em>Công nghệ AI cơ bản</em> xử lí ngôn ngữ / hình ảnh / âm thanh.</p>
+      </details>
+      <div id="cards-list"></div>
+    </section>
+
+    <!-- HĐ 2.2 - NHIỆM VỤ B -->
+    <section class="sec">
+      <span class="sec-tag">Tiết 1 • HĐ 2.2 (20p) • Phiếu nhóm 11.5.2 – Nhiệm vụ B</span>
+      <div class="sec-h"><span>Thẻ 7 &amp; Thiết kế chuỗi câu lệnh</span><span class="cnt" id="cnt-b">0/4</span></div>
+      <div class="guide"><strong>Bước 1:</strong> Chạm lần lượt 4 mảnh ghép bên dưới để xếp đúng thứ tự quy trình thiết kế câu lệnh nâng cao.</div>
+
+      <div id="seq-picked" class="seq-picked"></div>
+      <div id="seq-pool" class="seq-pool"></div>
+      <button class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="resetSeq()">↺ Xếp lại thứ tự</button>
+
+      <div style="border-top:1px solid var(--bd-soft);padding-top:12px;">
+        <div style="font-weight:800;color:var(--navy);margin-bottom:8px;">Bước 2: Thiết kế chuỗi câu lệnh cho dự án của Minh</div>
+        <div class="field"><label>1. Xác định nhiệm vụ</label><textarea class="fi" style="min-height:56px;" data-b="nvb.s1" placeholder="VD: Nhắc nhở lịch học buổi tối theo TKB..."></textarea></div>
+        <div class="field"><label>2. Chia nhỏ nhiệm vụ (2–3 bước)</label><textarea class="fi" data-b="nvb.s2" placeholder="VD: (a) Đọc danh sách môn → (b) Sắp xếp giờ → (c) Tạo lời nhắc..."></textarea></div>
+        <div class="field"><label>3. Đặt ràng buộc &amp; ví dụ mẫu đầu ra</label><textarea class="fi" data-b="nvb.s3" placeholder="VD: [HH:MM] Môn học – Thời lượng. Không tự thêm môn..."></textarea></div>
+        <div class="field"><label>4. Điểm con người kiểm tra &amp; điều chỉnh</label><textarea class="fi" style="min-height:56px;" data-b="nvb.s4" placeholder="VD: Kiểm tra định dạng 24h và đối chiếu TKB gốc..."></textarea></div>
+      </div>
+    </section>
+
+    <button class="btn btn-emerald btn-block" onclick="showPane(2)">Sang TIẾT 2 (HĐ 3 &amp; Phiếu cá nhân) →</button>
+  </div>
+
+  <!-- ==================== TIẾT 2 ==================== -->
+  <div class="pane" id="pane-2">
+
+    <!-- HĐ 3 - PHẦN C -->
+    <section class="sec">
+      <span class="sec-tag emerald">Tiết 2 • HĐ 3 (25p) • Nhóm • PL11.5.2 Phần C</span>
+      <div class="sec-h"><span>Chẩn đoán 2 ca thực hành lỗi</span><span class="cnt" id="cnt-c">0/2 ca</span></div>
+      <div class="guide">Với mỗi ca của Minh, chạm chọn loại lỗi, nêu <strong>bằng chứng</strong> trong đề và <strong>cách khắc phục</strong>.</div>
+
+      <div id="cases-list"></div>
+
+      <div class="field" style="margin-top:10px;">
+        <label>Câu hỏi mở rộng (nhóm xong sớm): Nếu không kiểm tra lại đầu ra của AI thì có thể xảy ra điều gì?</label>
+        <textarea class="fi" style="min-height:56px;" data-b="hd3.ext" placeholder="Ghi 1–2 ý ngắn..."></textarea>
+      </div>
+    </section>
+
+    <!-- HĐ 4 - PHIẾU CÁ NHÂN 11.5.1 -->
+    <section class="sec ind">
+      <span class="sec-tag emerald">Tiết 2 • HĐ 4 (20p) • PHIẾU CÁ NHÂN 11.5.1 • Minh chứng chính</span>
+      <div class="sec-h"><span>Phiếu tổng kết cá nhân</span><span class="cnt" id="cnt-ind">0/7</span></div>
+      <div class="guide danger">👤 <strong>Làm độc lập:</strong> Phiếu này là minh chứng cá nhân cho <strong>11.C3.1 &amp; 11.C3.2</strong>. Không ghi SĐT, địa chỉ hay thông tin riêng tư thật của gia đình.</div>
+
+      <div class="field">
+        <label>Họ và tên học sinh (làm phiếu này)</label>
+        <input class="fi" data-b="ind.name" placeholder="Ghi họ và tên của em...">
+      </div>
+
+      <div style="font-weight:800;font-size:14px;color:var(--navy);margin:12px 0 6px;">1. Chọn 1 tình huống gần gũi</div>
+      <div id="sit-list"></div>
+      <div class="field" style="margin-top:6px;">
+        <input class="fi" data-b="ind.custom" placeholder="Nếu tự chọn tình huống khác, ghi tại đây...">
+      </div>
+
+      <div style="font-weight:800;font-size:14px;color:var(--navy);margin:12px 0 6px;">2. Thiết kế chuỗi câu lệnh nâng cao</div>
+      <div class="field"><label>Ràng buộc định dạng đầu ra</label><textarea class="fi" style="min-height:58px;" data-b="ind.fmt" placeholder="VD: Ngày/tháng/năm – HH:MM – Phòng khám..."></textarea></div>
+      <div class="field"><label>Chia nhỏ nhiệm vụ</label><textarea class="fi" style="min-height:58px;" data-b="ind.split" placeholder="VD: Bước 1... → Bước 2... → Bước 3..."></textarea></div>
+      <div class="field"><label>Kiểm soát sai số</label><textarea class="fi" style="min-height:58px;" data-b="ind.err" placeholder="VD: Yêu cầu tự kiểm tra lại định dạng giờ..."></textarea></div>
+
+      <div style="font-weight:800;font-size:14px;color:var(--navy);margin:12px 0 6px;">3. Điểm con người cần kiểm soát / kiểm chứng</div>
+      <div class="field"><label>Nếu con người không kiểm tra khâu…</label><input class="fi" data-b="ind.chkStage" placeholder="VD: định dạng thời gian / dữ liệu ảnh..."></div>
+      <div class="field"><label>Thì có nguy cơ…</label><input class="fi" data-b="ind.risk" placeholder="VD: nhắc sai giờ / nhận diện nhầm..."></div>
+      <div class="field"><label>Cách em kiểm tra hoặc xử lí an toàn</label><textarea class="fi" style="min-height:58px;" data-b="ind.safe" placeholder="VD: Đối chiếu xác nhận trực tiếp từ bệnh viện..."></textarea></div>
+
+      <div style="font-weight:800;font-size:14px;color:var(--navy);margin:12px 0 6px;">4. Khai báo sử dụng AI (nếu hoàn thiện ở nhà)</div>
+      <div class="chk-row">
+        <button class="chk-pill" id="ai-no" onclick="setAiUse('no')">Tự làm hoàn toàn</button>
+        <button class="chk-pill" id="ai-yes" onclick="setAiUse('yes')">Có dùng AI hỗ trợ</button>
+      </div>
+      <div id="ai-yes-box" style="display:none;background:var(--amber-bg);padding:10px;border-radius:12px;border:1px solid var(--amber-bd);margin-top:6px;">
+        <div class="field"><label>Công cụ đã dùng</label><input class="fi" data-b="ind.aiTool"></div>
+        <div class="field"><label>Mục đích dùng</label><input class="fi" data-b="ind.aiPurp"></div>
+        <div class="field"><label>Việc nhờ AI làm</label><input class="fi" data-b="ind.aiTask"></div>
+        <div class="field"><label>Phần em tự làm</label><input class="fi" data-b="ind.aiOwn"></div>
+        <div class="field"><label>Cách em kiểm chứng</label><input class="fi" data-b="ind.aiChk"></div>
+      </div>
+
+      <!-- Peer review -->
+      <div style="margin-top:16px;padding-top:12px;border-top:2px dashed var(--emerald-bd);">
+        <div style="font-weight:800;color:#065F46;font-size:15px;margin-bottom:8px;">Bảng kiểm tra đồng đẳng (đổi bạn cùng bàn)</div>
+        <div class="field"><label>Tên bạn nhận xét</label><input class="fi" data-b="peer.by" placeholder="Tên bạn cùng bàn..."></div>
+
+        <div style="font-size:13.5px;font-weight:700;margin:8px 0 5px;">1. Đúng &amp; đủ thành phần chuỗi câu lệnh</div>
+        <div class="chk-row">
+          <button class="chk-pill" id="pr1-ok" onclick="setPeer(1,'ok')">✓ Đã rõ</button>
+          <button class="chk-pill" id="pr1-no" onclick="setPeer(1,'more')">Cần bổ sung</button>
+        </div>
+        <div class="field"><input class="fi" data-b="peer.g1" placeholder="1 góp ý cụ thể giúp bạn rõ hơn..."></div>
+
+        <div style="font-size:13.5px;font-weight:700;margin:8px 0 5px;">2. Rõ ràng về rủi ro &amp; cách kiểm chứng</div>
+        <div class="chk-row">
+          <button class="chk-pill" id="pr2-ok" onclick="setPeer(2,'ok')">✓ Đã rõ</button>
+          <button class="chk-pill" id="pr2-no" onclick="setPeer(2,'more')">Cần bổ sung</button>
+        </div>
+        <div class="field"><input class="fi" data-b="peer.g2" placeholder="1 góp ý cụ thể giúp bạn rõ hơn..."></div>
+
+        <div class="field" style="margin-top:8px;">
+          <label>Phần em tự chỉnh sửa sau góp ý (thay cho bút khác màu)</label>
+          <textarea class="fi" style="min-height:58px;border-color:var(--rose-bd);background:var(--rose-bg);" data-b="peer.fix" placeholder="Ghi nội dung em đã bổ sung/chỉnh sửa sau khi bạn góp ý..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <button class="btn btn-amber btn-block" onclick="showPane(3)">Chuyển sang mục Nộp bài →</button>
+  </div>
+
+  <!-- ==================== NỘP BÀI ==================== -->
+  <div class="pane" id="pane-3">
+    <section class="sec">
+      <span class="sec-tag amber">Hoàn tất &amp; Nộp file mềm</span>
+      <div class="sec-h"><span>Trạng thái hoàn thành (cả 2 tiết)</span></div>
+      <div id="status-list" style="margin-bottom:14px;"></div>
+
+      <div style="font-weight:800;font-size:14px;color:var(--navy);margin-bottom:8px;">1. Chép tóm tắt dán thẳng lên Padlet</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+        <button class="btn btn-blue btn-block" onclick="copyPadlet('t1')">📋 Chép bài TIẾT 1 (Nhóm 11.5.2 – A, B)</button>
+        <button class="btn btn-emerald btn-block" onclick="copyPadlet('t2')">📋 Chép bài TIẾT 2 (Phần C + Cá nhân 11.5.1)</button>
+        <button class="btn btn-amber btn-block" onclick="copyPadlet('all')">📋 Chép gộp CẢ 2 TIẾT</button>
+      </div>
+
+      <div style="font-weight:800;font-size:14px;color:var(--navy);margin-bottom:8px;">2. Xuất file nộp Google Drive / Padlet</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-navy btn-block" onclick="exportPDF()">📄 Lưu thành PDF chuẩn A4 (tách rõ T1 &amp; T2)</button>
+        <button class="btn btn-outline btn-block" onclick="exportHTML()">🌐 Tải file bài làm (.html độc lập)</button>
+        <div class="row-2">
+          <button class="btn btn-outline" onclick="exportJSON()">💾 Lưu nháp</button>
+          <label class="btn btn-outline" style="cursor:pointer;">📂 Mở nháp<input type="file" accept=".json" style="display:none;" onchange="importJSON(event)"></label>
+        </div>
+        <button class="btn btn-sm" style="background:var(--rose-bg);color:var(--rose);border-color:var(--rose-bd);margin-top:4px;" onclick="resetAll()">Xoá toàn bộ bản nháp</button>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="fab">
+  <div class="fab-in">
+    <div style="font-size:12.5px;font-weight:700;color:var(--txt);"><strong id="fab-pct" style="color:var(--navy);font-size:14px;">0%</strong> hoàn thành<div style="font-size:11px;color:var(--muted);">Tự động lưu trên điện thoại</div></div>
+    <button class="btn btn-amber btn-sm" style="min-height:42px;padding:0 16px;" onclick="showPane(3)">Nộp bài →</button>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<div id="print-rpt"></div>
+
+<script>
+(() => {
+  'use strict';
+  const KEY = 'thpt_nd_ai11_bai5_mobile_v1';
+
+  const HD1_OPTS = [
+    ['1', '1. Không có kĩ thuật đặc biệt nào'],
+    ['2', '2. Ví dụ mẫu và chia nhỏ nhiệm vụ'],
+    ['3', '3. Tăng cường dữ liệu đầu vào']
+  ];
+  const CARDS = [
+    { id:0, type:'prompt', title:'Thẻ 1', desc:'Ví dụ mẫu đầu ra cho nhắc nhở lịch học (định dạng thời gian cụ thể).' },
+    { id:1, type:'prompt', title:'Thẻ 2', desc:'Yêu cầu lập luận từng bước cho việc điều chỉnh ánh sáng.' },
+    { id:2, type:'prompt', title:'Thẻ 3', desc:'Đặt tiêu chí tự kiểm tra cho chatbot.' },
+    { id:3, type:'tech',   title:'Thẻ 4', desc:'Đặc trưng ngôn ngữ của chatbot.' },
+    { id:4, type:'tech',   title:'Thẻ 5', desc:'Đặc trưng thị giác của cảm biến AI.' },
+    { id:5, type:'tech',   title:'Thẻ 6', desc:'Đặc trưng âm thanh của hệ thống AI.' }
+  ];
+  const CARD_CHOICES = [
+    'Định dạng thời gian / Ví dụ mẫu',
+    'Chia nhỏ nhiệm vụ (lập luận từng bước)',
+    'Ràng buộc định dạng (tự kiểm tra)',
+    'Xử lí ngôn ngữ tự nhiên (NLP)',
+    'Thị giác máy tính',
+    'Xử lí âm thanh'
+  ];
+  const SEQ_POOL = [
+    ['C', 'Đặt ràng buộc'],
+    ['A', 'Xác định nhiệm vụ'],
+    ['D', 'Kiểm tra & điều chỉnh'],
+    ['B', 'Chia nhỏ nhiệm vụ']
+  ];
+  const CASES = [
+    { i:0, title:'Ca 1: Chatbot nhắc nhở lịch học', desc:'Chatbot thường nhắc nhở sai giờ do không có ràng buộc định dạng cụ thể.' },
+    { i:1, title:'Ca 2: Cảm biến điều chỉnh ánh sáng', desc:'Ánh sáng không phù hợp thời gian biểu do không kiểm tra sai số.' }
+  ];
+  const ERR_TYPES = ['Lỗi đầu vào', 'Lỗi dữ liệu huấn luyện', 'Lỗi thuật toán/quy tắc xử lí'];
+  const SITS = [
+    ['A', 'Gợi ý A: Sử dụng chatbot để đặt lịch hẹn khám bệnh'],
+    ['B', 'Gợi ý B: Dùng AI nhận diện khuôn mặt trong album ảnh gia đình'],
+    ['C', 'Gợi ý C: Sử dụng cảm biến AI để bật tắt đèn tự động']
+  ];
+
+  function def() {
+    return {
+      meta: { cls:'', grp:'', m1:'', m2:'', m3:'', m4:'' },
+      hd1: { opt:'', why:'' },
+      cards: ['','','','','',''],
+      seq: [],
+      nvb: { s1:'', s2:'', s3:'', s4:'' },
+      cases: [
+        { errs:[], ev:'', fix:'' },
+        { errs:[], ev:'', fix:'' }
+      ],
+      hd3: { ext:'' },
+      ind: {
+        name:'', sit:'', custom:'',
+        fmt:'', split:'', err:'',
+        chkStage:'', risk:'', safe:'',
+        aiUse:'', aiTool:'', aiPurp:'', aiTask:'', aiOwn:'', aiChk:''
+      },
+      peer: { by:'', s1:'', g1:'', s2:'', g2:'', fix:'' }
+    };
+  }
+  function merge(t, s) {
+    if (!s || typeof s !== 'object') return t;
+    for (const k of Object.keys(s)) {
+      if (Array.isArray(s[k]) && Array.isArray(t[k]) && k !== 'seq' && k !== 'errs' && k !== 'cards')
+        t[k] = t[k].map((x,i) => s[k][i] ? merge(x, s[k][i]) : x);
+      else if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k]) && t[k]) merge(t[k], s[k]);
+      else t[k] = s[k];
+    }
+    return t;
+  }
+
+  let st = (() => {
+    try { const r = localStorage.getItem(KEY); return r ? merge(def(), JSON.parse(r)) : def(); }
+    catch { return def(); }
+  })();
+
+  const getP = p => p.split('.').reduce((a,k) => a == null ? '' : a[k], st);
+  const setP = (p,v) => { const ks = p.split('.'); const last = ks.pop(); ks.reduce((a,k) => a[k], st)[last] = v; };
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const nl = s => esc(s || '—').replace(/\n/g, '<br>');
+
+  let svT;
+  function save() {
+    clearTimeout(svT);
+    svT = setTimeout(() => {
+      try { localStorage.setItem(KEY, JSON.stringify(st)); document.getElementById('save-ind').textContent = '✓ Đã lưu'; } catch {}
+      updateStats();
+    }, 180);
+  }
+  let toastT;
+  function toast(m) {
+    const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function fbCopy(txt) {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} document.body.removeChild(ta);
+  }
+
+  window.showPane = n => {
+    [1,2,3].forEach(i => document.getElementById('pane-' + i).classList.toggle('show', i === n));
+    document.getElementById('tab-1').className = 'ptab' + (n === 1 ? ' on-t1' : '');
+    document.getElementById('tab-2').className = 'ptab' + (n === 2 ? ' on-t2' : '');
+    document.getElementById('tab-3').className = 'ptab' + (n === 3 ? ' on-sub' : '');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  function buildUI() {
+    document.getElementById('hd1-opts').innerHTML = HD1_OPTS.map(([v,lbl]) =>
+      `<div class="opt-card" data-hd1="${v}" onclick="pickHd1('${v}')"><span class="opt-dot">✓</span><span>${lbl}</span></div>`).join('');
+
+    document.getElementById('cards-list').innerHTML = CARDS.map(c => `
+      <div class="match-card ${c.type}">
+        <div class="match-hd">${c.title} • ${c.type==='prompt'?'Kĩ thuật Prompt':'Công nghệ AI'}</div>
+        <div class="match-desc">${c.desc}</div>
+        <select class="fi" id="card-sel-${c.id}" onchange="setCard(${c.id}, this.value)">
+          <option value="">— Chạm chọn đáp án —</option>
+          ${CARD_CHOICES.map(ch => `<option value="${esc(ch)}">${esc(ch)}</option>`).join('')}
+        </select>
+      </div>`).join('');
+
+    document.getElementById('cases-list').innerHTML = CASES.map(cs => `
+      <div class="match-card" style="background:#fff;border-left:4px solid var(--rose);margin-bottom:12px;">
+        <div class="match-hd" style="color:var(--rose);font-size:15px;">${cs.title}</div>
+        <div class="match-desc">${cs.desc}</div>
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:5px;">Chọn loại lỗi (có thể chọn nhiều):</div>
+        <div class="chk-row">
+          ${ERR_TYPES.map((e,ei) => `<button class="chk-pill" id="ce-${cs.i}-${ei}" onclick="togErr(${cs.i},${ei})">${e}</button>`).join('')}
+        </div>
+        <div class="field"><label>Bằng chứng</label><textarea class="fi" style="min-height:56px;" data-b="cases.${cs.i}.ev" placeholder="Dẫn chứng cụ thể từ ca thực hành..."></textarea></div>
+        <div class="field"><label>Cách khắc phục</label><textarea class="fi" style="min-height:56px;" data-b="cases.${cs.i}.fix" placeholder="Sửa ràng buộc / thêm bước kiểm tra..."></textarea></div>
+      </div>`).join('');
+
+    document.getElementById('sit-list').innerHTML = SITS.map(([k,lbl]) =>
+      `<div class="opt-card" data-sit="${k}" onclick="pickSit('${k}')"><span class="opt-dot">✓</span><span>${lbl}</span></div>`).join('');
+  }
+
+  function hydrate() {
+    document.querySelectorAll('[data-b]').forEach(el => {
+      const p = el.getAttribute('data-b');
+      el.value = getP(p) ?? '';
+      if (!el.dataset.ok) { el.dataset.ok = '1'; el.addEventListener('input', () => { setP(p, el.value); save(); }); }
+    });
+    renderHd1(); renderCards(); renderSeq(); renderCases(); renderSit(); renderAiUse(); renderPeer(); updateStats();
+  }
+
+  window.pickHd1 = v => { st.hd1.opt = v; save(); renderHd1(); };
+  function renderHd1() { document.querySelectorAll('[data-hd1]').forEach(el => el.classList.toggle('on', el.dataset.hd1 === st.hd1.opt)); }
+
+  window.setCard = (i, v) => { st.cards[i] = v; save(); };
+  function renderCards() { CARDS.forEach(c => { const el = document.getElementById('card-sel-' + c.id); if (el) el.value = st.cards[c.id] || ''; }); }
+
+  window.addSeq = code => { if (!st.seq.includes(code)) { st.seq.push(code); save(); renderSeq(); } };
+  window.resetSeq = () => { st.seq = []; save(); renderSeq(); };
+  function renderSeq() {
+    const map = Object.fromEntries(SEQ_POOL);
+    document.getElementById('seq-picked').innerHTML = st.seq.length
+      ? st.seq.map((c,i) => `<div class="seq-item"><span>Bước ${i+1}: ${c}. ${map[c]}</span><span style="font-size:12px;color:var(--blue);">✓</span></div>`).join('')
+      : '<div style="font-size:13px;color:var(--muted);font-style:italic;">Chưa chọn bước nào — chạm 4 mảnh ghép dưới đây theo đúng thứ tự:</div>';
+    document.getElementById('seq-pool').innerHTML = SEQ_POOL.map(([c,lbl]) =>
+      `<button class="seq-btn" ${st.seq.includes(c)?'disabled':''} onclick="addSeq('${c}')">${c}. ${lbl}</button>`).join('');
+  }
+
+  window.togErr = (ci, ei) => {
+    const name = ERR_TYPES[ei];
+    const arr = st.cases[ci].errs;
+    const pos = arr.indexOf(name);
+    if (pos >= 0) arr.splice(pos, 1); else arr.push(name);
+    save(); renderCases();
+  };
+  function renderCases() {
+    CASES.forEach(cs => {
+      ERR_TYPES.forEach((name, ei) => {
+        const b = document.getElementById(`ce-${cs.i}-${ei}`);
+        if (b) b.classList.toggle('on', st.cases[cs.i].errs.includes(name));
+      });
+    });
+  }
+
+  window.pickSit = k => { st.ind.sit = k; save(); renderSit(); };
+  function renderSit() { document.querySelectorAll('[data-sit]').forEach(el => el.classList.toggle('on-em', el.dataset.sit === st.ind.sit)); }
+
+  window.setAiUse = v => { st.ind.aiUse = v; save(); renderAiUse(); };
+  function renderAiUse() {
+    document.getElementById('ai-no').classList.toggle('on-g', st.ind.aiUse === 'no');
+    document.getElementById('ai-yes').classList.toggle('on', st.ind.aiUse === 'yes');
+    document.getElementById('ai-yes-box').style.display = st.ind.aiUse === 'yes' ? 'block' : 'none';
+  }
+
+  window.setPeer = (num, v) => { st.peer['s'+num] = v; save(); renderPeer(); };
+  function renderPeer() {
+    document.getElementById('pr1-ok').classList.toggle('on-g', st.peer.s1 === 'ok');
+    document.getElementById('pr1-no').classList.toggle('on', st.peer.s1 === 'more');
+    document.getElementById('pr2-ok').classList.toggle('on-g', st.peer.s2 === 'ok');
+    document.getElementById('pr2-no').classList.toggle('on', st.peer.s2 === 'more');
+  }
+
+  function updateStats() {
+    const f = a => a.filter(x => String(x||'').trim()).length;
+    const cA = st.cards.filter(Boolean).length;
+    const cB = f([st.nvb.s1, st.nvb.s2, st.nvb.s3, st.nvb.s4]);
+    const cCases = st.cases.filter(c => c.errs.length && c.ev.trim() && c.fix.trim()).length;
+    const cInd = f([st.ind.sit || st.ind.custom, st.ind.fmt, st.ind.split, st.ind.err, st.ind.chkStage, st.ind.risk, st.ind.safe]);
+
+    const setC = (id, txt, ok) => { const e = document.getElementById(id); if (e) { e.textContent = txt; e.classList.toggle('ok', ok); } };
+    setC('cnt-a', `${cA}/6`, cA >= 6);
+    setC('cnt-b', `${cB}/4`, cB >= 4);
+    setC('cnt-c', `${cCases}/2 ca`, cCases >= 2);
+    setC('cnt-ind', `${cInd}/7`, cInd >= 7);
+
+    const got = (st.hd1.opt ? 1 : 0) + cA + cB + (st.seq.length >= 4 ? 1 : 0) + cCases * 2 + cInd;
+    const pct = Math.min(100, Math.round((got / 23) * 100));
+    document.getElementById('top-prog').style.width = pct + '%';
+    document.getElementById('fab-pct').textContent = pct + '%';
+
+    const row = (l, v, m) => `<div class="st-row"><span>${l}</span><span class="st-b ${v>=m?'ok':v>0?'pt':''}">${v>=m?'Đủ '+v+'/'+m:v+'/'+m}</span></div>`;
+    document.getElementById('status-list').innerHTML = [
+      row('Tiết 1 • HĐ 1: Dự đoán', st.hd1.opt ? 1 : 0, 1),
+      row('Tiết 1 • Nhiệm vụ A (6 thẻ)', cA, 6),
+      row('Tiết 1 • Thứ tự Thẻ 7', st.seq.length, 4),
+      row('Tiết 1 • Nhiệm vụ B (chuỗi 4 bước)', cB, 4),
+      row('Tiết 2 • Phần C (2 ca thực hành)', cCases, 2),
+      row('Tiết 2 • Phiếu cá nhân 11.5.1', cInd, 7),
+      row('Tiết 2 • Kiểm tra đồng đẳng', f([st.peer.s1, st.peer.s2]), 2)
+    ].join('');
+  }
+
+  // ===== EXPORT =====
+  function fname() {
+    const cl = s => (s||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'');
+    return `${cl(st.meta.cls)||'Lop11'}_${cl(st.meta.grp)||'Nhom'}_${cl(st.ind.name)||'PHT'}_Bai5_AI`;
+  }
+  const RCSS = `
+    body{font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;color:#0F172A;background:#F1F5F9;margin:0;padding:16px}
+    .sh{max-width:860px;margin:0 auto;background:#fff;padding:22px;border-radius:10px;border:1px solid #CBD5E1}
+    h1{font-size:19px;color:#05205B;margin:2px 0 6px}
+    h2{font-size:12px;background:#05205B;color:#fff;padding:5px 9px;border-radius:5px;margin:12px 0 6px}
+    h2.t2{background:#047857}
+    p{font-size:11px;line-height:1.45;margin:3px 0}
+    table{width:100%;border-collapse:collapse;font-size:10.6px;margin-top:4px}
+    th{background:#E2E8F0;padding:5px 6px;border:1px solid #CBD5E1;text-align:left}
+    td{padding:5px 6px;border:1px solid #CBD5E1;vertical-align:top}
+    .pb{page-break-before:always}
+    @media print{body{background:#fff;padding:0}.sh{border:none;padding:0}}
+  `;
+  function rptHTML() {
+    const sitObj = SITS.find(x => x[0] === st.ind.sit);
+    const sitTxt = sitObj ? sitObj[1] : (st.ind.custom || '—');
+    const aiTxt = st.ind.aiUse === 'no' ? 'Tự làm hoàn toàn không dùng AI'
+      : st.ind.aiUse === 'yes' ? `Có dùng AI — Công cụ: ${esc(st.ind.aiTool)} | Mục đích: ${esc(st.ind.aiPurp)} | Nhờ AI: ${esc(st.ind.aiTask)} | Tự làm: ${esc(st.ind.aiOwn)} | Kiểm chứng: ${esc(st.ind.aiChk)}`
+      : '—';
+    return `
+      <div style="border-bottom:3px solid #05205B;padding-bottom:8px;margin-bottom:8px;">
+        <div style="font-size:10px;font-weight:800;color:#D97706;">GIÁO DỤC AI LỚP 11 • BÀI 5 (2 TIẾT) • PHIẾU HỌC TẬP SỐ</div>
+        <h1>Prompt nâng cao và các công nghệ AI cơ bản</h1>
+        <p><strong>Lớp:</strong> ${esc(st.meta.cls||'—')} | <strong>Nhóm:</strong> ${esc(st.meta.grp||'—')} | <strong>Thành viên:</strong> ${[st.meta.m1,st.meta.m2,st.meta.m3,st.meta.m4].filter(Boolean).map(esc).join(', ')||'—'}</p>
+      </div>
+      <h2>TIẾT 1 • HĐ 1 &amp; Nhiệm vụ A: Ghép 6 thẻ (PL11.5.2)</h2>
+      <p><strong>Dự đoán HĐ 1:</strong> Phương án ${esc(st.hd1.opt||'—')} ${st.hd1.why ? `(${esc(st.hd1.why)})` : ''}</p>
+      <table><tr><th style="width:14%">Thẻ</th><th>Mô tả thẻ</th><th style="width:36%">Kĩ thuật / Công nghệ nhóm chọn</th></tr>
+        ${CARDS.map(c => `<tr><td><strong>${c.title}</strong></td><td>${c.desc}</td><td>${esc(st.cards[c.id]||'—')}</td></tr>`).join('')}
+      </table>
+      <h2>TIẾT 1 • Nhiệm vụ B: Thứ tự Thẻ 7 &amp; Chuỗi câu lệnh dự án của Minh</h2>
+      <p><strong>Thứ tự đã xếp:</strong> ${st.seq.join(' → ') || '—'}</p>
+      <table>
+        <tr><td style="width:28%"><strong>1. Xác định nhiệm vụ</strong></td><td>${nl(st.nvb.s1)}</td></tr>
+        <tr><td><strong>2. Chia nhỏ nhiệm vụ</strong></td><td>${nl(st.nvb.s2)}</td></tr>
+        <tr><td><strong>3. Ràng buộc &amp; ví dụ mẫu</strong></td><td>${nl(st.nvb.s3)}</td></tr>
+        <tr><td><strong>4. Kiểm tra &amp; điều chỉnh</strong></td><td>${nl(st.nvb.s4)}</td></tr>
+      </table>
+      <h2 class="t2">TIẾT 2 • HĐ 3 (Phần C): Chẩn đoán 2 ca thực hành</h2>
+      <table><tr><th style="width:26%">Ca thực hành</th><th>Loại lỗi</th><th>Bằng chứng</th><th>Cách khắc phục</th></tr>
+        ${CASES.map(c => `<tr><td><strong>${c.title}</strong></td><td>${esc(st.cases[c.i].errs.join(', ')||'—')}</td><td>${nl(st.cases[c.i].ev)}</td><td>${nl(st.cases[c.i].fix)}</td></tr>`).join('')}
+      </table>
+      <p><strong>Câu hỏi mở rộng:</strong> ${nl(st.hd3.ext)}</p>
+
+      <div class="pb"></div>
+      <div style="border-bottom:3px solid #047857;padding-bottom:6px;margin-bottom:8px;">
+        <div style="font-size:10px;font-weight:800;color:#047857;">MINH CHỨNG CÁ NHÂN CHÍNH (11.C3.1 &amp; 11.C3.2)</div>
+        <h1>PHIẾU HỌC TẬP 11.5.1 — PHIẾU TỔNG KẾT CÁ NHÂN</h1>
+        <p><strong>Họ và tên HS:</strong> ${esc(st.ind.name||'—')} &nbsp;|&nbsp; <strong>Lớp:</strong> ${esc(st.meta.cls||'—')} &nbsp;|&nbsp; <strong>Nhóm:</strong> ${esc(st.meta.grp||'—')}</p>
+      </div>
+      <table>
+        <tr><td style="width:28%"><strong>1. Tình huống chọn</strong></td><td>${esc(sitTxt)}</td></tr>
+        <tr><td><strong>2. Chuỗi câu lệnh nâng cao</strong></td><td>• <strong>Ràng buộc định dạng:</strong> ${nl(st.ind.fmt)}<br>• <strong>Chia nhỏ nhiệm vụ:</strong> ${nl(st.ind.split)}<br>• <strong>Kiểm soát sai số:</strong> ${nl(st.ind.err)}</td></tr>
+        <tr><td><strong>3. Điểm con người kiểm soát</strong></td><td>Nếu con người không kiểm tra khâu <strong>${esc(st.ind.chkStage||'…')}</strong> thì có nguy cơ <strong>${esc(st.ind.risk||'…')}</strong>.<br>• <strong>Cách kiểm tra an toàn:</strong> ${nl(st.ind.safe)}</td></tr>
+        <tr><td><strong>4. Khai báo dùng AI</strong></td><td>${aiTxt}</td></tr>
+      </table>
+      <h2 class="t2">Bảng kiểm tra đồng đẳng (Bạn nhận xét: ${esc(st.peer.by||'—')})</h2>
+      <table><tr><th style="width:40%">Tiêu chí</th><th style="width:20%">Đánh dấu</th><th>Góp ý cụ thể</th></tr>
+        <tr><td>1. Đúng &amp; đủ thành phần chuỗi câu lệnh</td><td>${st.peer.s1==='ok'?'✓ Đã rõ':st.peer.s1==='more'?'Cần bổ sung':'—'}</td><td>${nl(st.peer.g1)}</td></tr>
+        <tr><td>2. Rõ ràng về rủi ro &amp; kiểm chứng</td><td>${st.peer.s2==='ok'?'✓ Đã rõ':st.peer.s2==='more'?'Cần bổ sung':'—'}</td><td>${nl(st.peer.g2)}</td></tr>
+      </table>
+      <p style="margin-top:6px;background:#FFF1F2;border:1px solid #FECDD3;padding:6px 8px;border-radius:6px;"><strong>Tự chỉnh sửa sau góp ý:</strong> ${nl(st.peer.fix)}</p>
+    `;
+  }
+  function dl(c, n, m) {
+    const u = URL.createObjectURL(new Blob([c], { type: m }));
+    const a = document.createElement('a'); a.href = u; a.download = n;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
+  }
+  window.exportPDF = () => {
+    document.getElementById('print-rpt').innerHTML = `<style>${RCSS}</style><div class="sh">${rptHTML()}</div>`;
+    const old = document.title; document.title = fname();
+    setTimeout(() => { window.print(); setTimeout(() => { document.title = old; }, 400); }, 80);
+  };
+  window.exportHTML = () => {
+    dl(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(fname())}</title><style>${RCSS}</style></head><body><div class="sh">${rptHTML()}</div></body></html>`, fname()+'.html', 'text/html;charset=utf-8');
+    toast('Đã tải file ' + fname() + '.html!');
+  };
+  window.copyPadlet = mode => {
+    const t1 = [
+      `📌 AI 11 BÀI 5 – TIẾT 1 (NHÓM 11.5.2)`,
+      `👥 Lớp: ${st.meta.cls||'—'} | ${st.meta.grp||'—'} (${[st.meta.m1,st.meta.m2,st.meta.m3,st.meta.m4].filter(Boolean).join(', ')||'—'})`,
+      `• HĐ 1 dự đoán: PA ${st.hd1.opt||'—'}`,
+      `• Ghép 6 thẻ: ${CARDS.map(c => c.title+': '+(st.cards[c.id]||'—')).join(' | ')}`,
+      `• Thứ tự Thẻ 7: ${st.seq.join(' → ')||'—'}`,
+      `• Chuỗi câu lệnh: (1) ${st.nvb.s1||'—'} | (2) ${st.nvb.s2||'—'} | (3) ${st.nvb.s3||'—'} | (4) ${st.nvb.s4||'—'}`
+    ].join('\n');
+    const sitObj = SITS.find(x => x[0] === st.ind.sit);
+    const t2 = [
+      `📌 AI 11 BÀI 5 – TIẾT 2 (PHẦN C + PHT CÁ NHÂN 11.5.1)`,
+      `👤 HS: ${st.ind.name||'—'} | Lớp: ${st.meta.cls||'—'} | ${st.meta.grp||'—'}`,
+      `• Ca 1: ${st.cases[0].errs.join(', ')||'—'} | BC: ${st.cases[0].ev||'—'} | KP: ${st.cases[0].fix||'—'}`,
+      `• Ca 2: ${st.cases[1].errs.join(', ')||'—'} | BC: ${st.cases[1].ev||'—'} | KP: ${st.cases[1].fix||'—'}`,
+      `• Tình huống 11.5.1: ${sitObj?sitObj[1]:(st.ind.custom||'—')}`,
+      `• Chuỗi câu lệnh: ĐD: ${st.ind.fmt||'—'} | Chia nhỏ: ${st.ind.split||'—'} | Kiểm soát: ${st.ind.err||'—'}`,
+      `• Kiểm chứng: Nếu không kiểm tra ${st.ind.chkStage||'…'} → nguy cơ ${st.ind.risk||'…'} | Cách KT: ${st.ind.safe||'—'}`,
+      `• Đồng đẳng (${st.peer.by||'—'}): ${st.peer.g1||'—'} / ${st.peer.g2||'—'} | Tự sửa: ${st.peer.fix||'—'}`
+    ].join('\n');
+    const out = mode === 't1' ? t1 : mode === 't2' ? t2 : t1 + '\n\n' + t2;
+    navigator.clipboard?.writeText(out).then(() => toast('Đã chép! Dán lên Padlet nhé.')).catch(() => { fbCopy(out); toast('Đã chép! Dán lên Padlet nhé.'); });
+  };
+  window.exportJSON = () => { dl(JSON.stringify(st, null, 2), fname()+'_nhap.json', 'application/json'); toast('Đã lưu nháp .json!'); };
+  window.importJSON = ev => {
+    const f = ev.target.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { try { st = merge(def(), JSON.parse(String(r.result))); hydrate(); save(); toast('Đã mở bản nháp!'); } catch { toast('File không hợp lệ!'); } };
+    r.readAsText(f, 'utf-8'); ev.target.value = '';
+  };
+  window.resetAll = () => {
+    if (!confirm('Xoá toàn bộ nội dung Bài 5 đã điền trên máy này?')) return;
+    st = def(); try { localStorage.removeItem(KEY); } catch {}
+    hydrate(); toast('Đã xoá toàn bộ nháp.');
+  };
+
+  buildUI();
+  hydrate();
+})();
+</script>
+</body>
+</html>
